@@ -1,0 +1,16 @@
+version: "3.9"
+services:
+  bot:
+    build: .
+    container_name: discord-credentials-bot
+    restart: unless-stopped
+    # Carga variables desde .env en el host (DISCORD_TOKEN, opcionalmente DATABASE_URL)
+    env_file:
+      - .env
+    environment:
+      # Usa la base SQLite en el volumen /app/data por defecto
+      - DATABASE_URL=sqlite:///./data/credentials.db
+    volumes:
+      # Persistencia de base de datos SQLite en host
+      - ./data:/app/data
+    command: ["python", "main.py"]
